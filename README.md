@@ -51,7 +51,7 @@ I believe in the power of open-source, community collaboration, and using tech t
 
 When I'm not coding, you’ll likely find me:
 - Hiking or exploring the outdoors 🌿  
-- Perfecting my latte art ☕  
+- Perfecting my art 🎨  
 - Lost in sci-fi universes or beating high scores in retro games 👾  
 (Pro tip: I love manhuas and manga 😎)
 
