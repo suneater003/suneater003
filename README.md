@@ -1,89 +1,90 @@
-<h1 align="center">
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-night.svg"><source media="(max-width: 640px)" srcset="./assets/hero-mobile-day.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-night.svg"><img src="./assets/hero-day.svg" width="100%" alt="Aditya Raj, full-stack developer and artist. A signature is written, and its last stroke runs on into a question mark that leads to three sketches: build it, break it, draw it."></picture>
-</h1>
-
-<p align="center"><b>I’m curious for a living.</b> One question becomes an experiment, and sometimes the experiment becomes one of these.</p>
-
-## What if…
-
 <p align="center">
-  <a href="https://github.com/suneater003/neuroforge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-neuroforge-night.svg"><img src="./assets/card-neuroforge-day.svg" width="400" alt="NeuroForge. Grow a 3D tree using simulated brain and muscle signals. No mouse. Python · Pygame · Unity"></picture></a>
-  <a href="https://github.com/suneater003/Sentinel-X"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sentinel-x-night.svg"><img src="./assets/card-sentinel-x-day.svg" width="400" alt="Sentinel-X. Five roles, one crisis, and information you can’t quite trust. TypeScript · React · Socket.IO"></picture></a>
-  <a href="https://github.com/suneater003/Project_Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-argus-night.svg"><img src="./assets/card-argus-day.svg" width="400" alt="Project Argus. Reads a sales call and spots the question nobody asked. React · Express · PostgreSQL"></picture></a>
-  <a href="https://github.com/suneater003/Aura-Mental-Health-System"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-aura-night.svg"><img src="./assets/card-aura-day.svg" width="400" alt="Aura. A calmer corner for ordinary hard days: moods, small games, gentle chat. React · Node.js · FastAPI"></picture></a>
-  <a href="https://github.com/suneater003/clarify"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-clarify-night.svg"><img src="./assets/card-clarify-day.svg" width="400" alt="Clarify. Paste a claim. Get supported, refuted or an honest “not sure”. Python · FastAPI · React"></picture></a>
-  <a href="https://github.com/suneater003/artisti-new"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-artisti-night.svg"><img src="./assets/card-artisti-day.svg" width="400" alt="Artisti. A home online for the club I once led. Paint included. React · Express · MongoDB"></picture></a>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-night.svg"><source media="(max-width: 640px)" srcset="./assets/hero-mobile-day.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-night.svg"><img src="./assets/hero-day.svg" width="100%" alt="Pixel-art title screen reading Aditya Raj, full-stack developer. On a ridge facing a snowy Himalayan peak, a person paints the view at an easel beside a tent, a campfire and a string of coloured flags."></picture>
 </p>
 
-<p align="center">Don’t just read, poke them: <a href="https://project-argus-chi.vercel.app">try Argus</a> · <a href="https://aura-mental-health-system.vercel.app">try Aura</a> · <a href="https://artisti-new.vercel.app">visit Artisti</a></p>
+I’m a final-year computer science student at Sikkim Manipal Institute of Technology, in the Himalayan foothills. I build web apps end to end, try hard to break them, and paint when the laptop is closed.
 
-## Out in the real world
+<sub>The camp follows your GitHub theme. Switch between light and dark, then look at the easel.</sub>
+
+### Places I’ve built
+
+Click a place to see its code. You can also walk straight into [Project Argus](https://project-argus-chi.vercel.app), [Aura](https://aura-mental-health-system.vercel.app) and [Artisti](https://artisti-new.vercel.app), which are live.
 
 <p align="center">
-  <a href="https://www.techadrishta.in"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-adrishta-night.svg"><img src="./assets/card-adrishta-day.svg" width="400" alt="Tech Adrishta. The website and registrations for SMIT’s technical festival. Next.js · Prisma · PostgreSQL"></picture></a>
-  <a href="https://www.sakhigrihudhyog.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-sakhi-night.svg"><img src="./assets/card-sakhi-day.svg" width="400" alt="Sakhi Grih Udhyog. A new NGO needed a home online. So we built it one. React · TypeScript · Vite"></picture></a>
+  <a href="https://github.com/suneater003/neuroforge" title="Visit NeuroForge"><img src="./assets/place-neuroforge.svg" width="416" alt="NeuroForge. Grow a 3D tree with simulated brain and muscle signals. No mouse needed. Built with Python, Pygame, Unity."></a>
+  <a href="https://github.com/suneater003/Sentinel-X" title="Visit Sentinel-X"><img src="./assets/place-sentinel.svg" width="416" alt="Sentinel-X. Five roles, one crisis, and reports that arrive late, wrong or not at all. Built with TypeScript, React, Socket.IO."></a>
+  <a href="https://github.com/suneater003/Project_Argus" title="Visit Project Argus"><img src="./assets/place-argus.svg" width="416" alt="Project Argus. Listens in on sales calls and spots the question nobody asked. Built with React, Express, PostgreSQL."></a>
+  <a href="https://github.com/suneater003/Aura-Mental-Health-System" title="Visit Aura"><img src="./assets/place-aura.svg" width="416" alt="Aura. A calm corner for the hard days: moods, small games, a gentle chat. Built with React, Node.js, FastAPI."></a>
+  <a href="https://github.com/suneater003/clarify" title="Visit Clarify"><img src="./assets/place-clarify.svg" width="416" alt="Clarify. Paste a claim. It holds up, falls apart, or stays honestly unsettled. Built with Python, FastAPI, React."></a>
+  <a href="https://github.com/suneater003/artisti-new" title="Visit Artisti"><img src="./assets/place-artisti.svg" width="416" alt="Artisti. The online home of the SMIT art club I used to lead. Paint included. Built with React, Express, MongoDB."></a>
 </p>
 
-## How I work
+### Out in the real world
 
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/tools-mobile-night.svg"><source media="(max-width: 640px)" srcset="./assets/tools-mobile-day.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-night.svg"><img src="./assets/tools-day.svg" width="100%" alt="Build: React · TypeScript · Tailwind CSS, Node.js · Express · NestJS, Python · FastAPI · Socket.IO, PostgreSQL · Prisma · MongoDB. Break: Functional and UI testing, API testing with Postman, Security testing · OWASP Top 10, Bug reports people can act on. Draw: Paper sketches before code, UI/UX and responsive layouts, Dashboards · Digital art, Painting, for the big picture."></picture>
-
-## Pick a question
-
-<details>
-<summary><b>What do you actually build?</b></summary>
-<br>
-
-Whole products: the part you touch, the part that thinks and the part that remembers. I like real-time systems, AI-assisted tools and dashboards.
-
-</details>
-
-<details>
-<summary><b>Why do you try to break your own work?</b></summary>
-<br>
-
-A QA internship ruined the happy path for me. Now I double-click, paste nonsense and go offline before anyone else can.
-
-</details>
-
-<details>
-<summary><b>What does painting have to do with code?</b></summary>
-<br>
-
-Composition, balance and knowing when to stop. I often sketch an idea on paper before I open an editor.
-
-</details>
-
-<details>
-<summary><b>What are you like on a team?</b></summary>
-<br>
-
-Outgoing. I led SMIT’s art club, Artisti, and learned that leading is mostly listening.
-
-</details>
-
-<details>
-<summary><b>And when the laptop is closed?</b></summary>
-<br>
-
-Hiking, painting, sci-fi, retro games and an unreasonable amount of manga.
-
-</details>
-
-<details>
-<summary><b>Just the facts?</b></summary>
-<br>
-
-**Aditya Raj** · B.Tech in Computer Science, Sikkim Manipal Institute of Technology, graduating around July 2027<br>**Interned at** Aibi Tech (solutions and documentation engineering, QA) and Sakhi Grih Udhyog Foundation (Lead Intern)<br>**Looking for** full-time developer roles from 2027
-
-</details>
-
-## Your turn
-
-<p align="center">Got a “what if” of your own? I’d like to hear it.</p>
+Two live websites I helped build for organisations. Click to visit them.
 
 <p align="center">
-  <a href="mailto:aditya1raj003@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-night.svg"><img src="./assets/btn-email-day.svg" height="46" alt="Email me"></picture></a>
-  <a href="https://www.linkedin.com/in/aditya-raj-2686772b8/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-night.svg"><img src="./assets/btn-linkedin-day.svg" height="46" alt="LinkedIn"></picture></a>
-  <a href="https://github.com/suneater003/suneater003/issues/new?title=What%20if..."><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-ask-night.svg"><img src="./assets/btn-ask-day.svg" height="46" alt="Ask me anything, in a GitHub issue"></picture></a>
+  <a href="https://www.techadrishta.in" title="Visit Tech Adrishta"><img src="./assets/place-adrishta.svg" width="416" alt="Tech Adrishta. SMIT's tech festival, from website to registrations. Built with a team. Built with Next.js, Prisma, PostgreSQL."></a>
+  <a href="https://www.sakhigrihudhyog.org" title="Visit Sakhi Grih Udhyog"><img src="./assets/place-sakhi.svg" width="416" alt="Sakhi Grih Udhyog. A new NGO needed a home online. I led the team of four who built it. Built with React, TypeScript, Vite."></a>
+</p>
+
+### In my backpack
+
+<p align="center">
+<picture><source media="(max-width: 640px)" srcset="./assets/backpack-mobile.svg"><img src="./assets/backpack.svg" width="100%" alt="An open backpack holding React, TypeScript, Tailwind, Node.js, Express, NestJS, Python, FastAPI, Socket.IO, PostgreSQL, Prisma and MongoDB."></picture>
+</p>
+
+### Look around the camp
+
+Everything here opens when you click it.
+
+<details>
+<summary><img align="middle" src="./assets/item-telescope.svg" width="420" alt="Telescope. What I’m looking for."></summary>
+<br>
+
+A full-time developer role from 2027. I finish my B.Tech in Computer Science around July 2027.<br>So far I have interned at Aibi Tech (solutions and documentation engineering, QA) and at Sakhi Grih Udhyog Foundation as Lead Intern.
+
+</details>
+
+<details>
+<summary><img align="middle" src="./assets/item-easel.svg" width="420" alt="Easel. Why a developer paints."></summary>
+<br>
+
+Painting taught me composition, balance and when to stop, and all three help with interfaces. I usually sketch a screen on paper before I open the editor.
+
+</details>
+
+<details>
+<summary><img align="middle" src="./assets/item-net.svg" width="420" alt="Bug net. How I test what I build."></summary>
+<br>
+
+I double-click, paste nonsense and go offline halfway through. After that come functional and UI checks, API tests in Postman, and security tests based on the OWASP Top 10.
+
+</details>
+
+<details>
+<summary><img align="middle" src="./assets/item-books.svg" width="420" alt="Reading pile. Life away from the laptop."></summary>
+<br>
+
+Manga, sci-fi and retro games, which explains this page. I also hike, and I used to lead Artisti, my college art club.
+
+</details>
+
+<details>
+<summary><img align="middle" src="./assets/item-button.svg" width="420" alt="Big red button. Please do not press."></summary>
+<br>
+
+<img src="./assets/abduction.svg" width="100%" alt="A flying saucer beams up the tent while the painter watches."><br><br>
+You pressed it. I would have too.
+
+</details>
+
+### Say hello
+
+Hiring, building something odd, or stuck on a “what if”? Pick a sign.
+
+<p align="center">
+  <a href="mailto:aditya1raj003@gmail.com"><img src="./assets/sign-email.svg" width="272" alt="Email me"></a>
+  <a href="https://www.linkedin.com/in/aditya-raj-2686772b8/"><img src="./assets/sign-linkedin.svg" width="272" alt="LinkedIn"></a>
+  <a href="https://github.com/suneater003/suneater003/issues/new?title=What%20if..."><img src="./assets/sign-ask.svg" width="272" alt="Ask me anything in a GitHub issue"></a>
 </p>
