@@ -1,174 +1,132 @@
-<h1><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/hero-mobile.svg"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/hero.svg" width="100%" alt="Aditya Raj. Full-stack developer, QA tester, cybersecurity, UI/UX and art. A sun made of dots shows a symbol for each role in turn."></picture></h1>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/hero.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/hero.webp" width="100%" alt="Aditya Raj, in letters torn from paper, the last ones cracking apart. Beside them the Sun Eater, a huge star-speckled creature in blue and violet, holds a blazing sun in its mouth. Light pours out and becomes its long, many-coloured tail. Two notes read: My name means sun. My username eats it."></picture></p>
 
-**I like following a question until it becomes something that works, and then finding out how it breaks.**
+<p align="center"><b>Software engineer: full-stack development, QA, cybersecurity and UI/UX.</b></p>
 
-I’m a final-year computer science student at Sikkim Manipal Institute of Technology, looking for my **first full-time role** in development, QA or security from July 2027. You can [email me about a role](mailto:aditya1raj003@gmail.com?subject=A%20role%20for%20you&body=Hi%20Aditya%2C%0A%0ACompany%3A%0ARole%3A%0AWhere%3A%0AWhy%20it%20might%20suit%20you%3A%0A), find me on [LinkedIn](https://www.linkedin.com/in/aditya-raj-2686772b8/), or [go straight to my projects](#user-content-projects).
+<p align="center">
+<a href="mailto:aditya1raj003@gmail.com?subject=A%20role%20for%20you"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-email.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-email.webp" width="160" alt="Email me"></picture></a>
+<a href="https://www.linkedin.com/in/aditya-raj-2686772b8/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-linkedin.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-linkedin.webp" width="155" alt="LinkedIn"></picture></a>
+<a href="https://github.com/suneater003?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-github.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-github.webp" width="139" alt="GitHub"></picture></a>
+</p>
 
-## What I do
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/rest.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/rest.webp" width="430" align="right" alt="The Sun Eater asleep on its own coiled tail, with the sun still glowing in its cheek"></picture>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/about.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/about.webp" width="330" alt="A little about me"></picture></h3>
 
-<table>
-<tr>
-<td width="236" valign="top"><b>Full-stack developer</b></td>
-<td width="610">I follow an idea all the way through, from the interface to the data behind it. At Aibi Tech I worked on the backend of a ticket management system with NestJS and WebSockets.</td>
-</tr>
-<tr>
-<td width="236" valign="top"><b>QA tester</b></td>
-<td width="610">At Aibi Tech I tested three applications by hand. Every bug gets a severity, a priority and a report a developer can act on in one read.<br><br><i>How I start: double-click everything, paste nonsense, then go offline halfway through.</i></td>
-</tr>
-<tr>
-<td width="236" valign="top"><b>Cybersecurity</b></td>
-<td width="610">I test against the OWASP Top 10, and learned about cyber and technology risk through PwC’s Launchpad programme.</td>
-</tr>
-<tr>
-<td width="236" valign="top"><b>UI/UX and art</b></td>
-<td width="610">Painting and sketching taught me balance, colour and when to stop. I plan screens on paper first, and I used to be president of Artisti, SMIT’s art club.</td>
-</tr>
-</table>
+I’m Aditya Raj, in the final year of a B.Tech in Computer Science at Sikkim Manipal Institute of Technology (SMIT). When something makes me curious, I take it in whole and stay with it until I understand it.
 
-<details>
-<summary><b>For the curious:</b> a one-word key is hidden on this page. Can you find it?</summary>
-<br>
+Most of what I make is full-stack: the screen, the server and the data behind it. I like AI that is honest about what it doesn’t know, and I test the way real people behave. I double-click everything, paste nonsense, then go offline halfway through.
 
-It starts here:
-
-```
-V2hhdCBpZiB5b3UgcmVhZCB0aGUgc291cmNlPw==
-```
-
-<!--
-  You read the source. Good instinct.
-  One dot in the big sun is not broken. It is talking, and it repeats itself.
-  The key is one word, in lowercase.
--->
-
-<details>
-<summary>Hint 1: what is that text?</summary>
-<br>
-
-The `==` at the end often means Base64. Paste `atob("...")` into your browser’s console with the text between the quotes.
-
-</details>
-
-<details>
-<summary>Hint 2: where do I look next?</summary>
-<br>
-
-GitHub hides part of this page when it draws it. The [raw file](https://raw.githubusercontent.com/suneater003/suneater003/main/README.md) hides nothing.
-
-</details>
-
-<details>
-<summary>Hint 3: I found the dot, now what?</summary>
-<br>
-
-Short and long flashes are Morse code. If the dot is too quick, or your device has animations turned off, here it is written down: `-.-. ..- .-. .. --- ..- ...`
-
-</details>
-
-Your key is right if its SHA-256 hash starts with `a9e7a8af`. [Tell me how you got in](https://github.com/suneater003/suneater003/issues/new?title=I%20found%20the%20key&body=The%20key%20is%3A%20%0A%0AHow%20I%20got%20there%3A%0A).
-
-</details>
-
-## Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/neuroforge"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-neuroforge.png" width="100%" alt="Pixel art of a tree growing between two signal waves"></a>
-<br><b>NeuroForge</b>
-<br>Grow a 3D tree with simulated brain and muscle signals. No mouse needed.
-<br><sub>Python, Pygame, Unity</sub>
-<br><a href="https://github.com/suneater003/neuroforge">See the code</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/Sentinel-X"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-sentinel.png" width="100%" alt="Pixel art of a watchtower in a storm"></a>
-<br><b>Sentinel-X</b>
-<br>Five roles, one crisis, and reports that arrive late, wrong or not at all.
-<br><sub>TypeScript, React, Socket.IO</sub>
-<br><a href="https://github.com/suneater003/Sentinel-X">See the code</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/Project_Argus"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-argus.png" width="100%" alt="Pixel art of a many-eyed creature on the phone"></a>
-<br><b>Project Argus</b>
-<br>Listens in on sales calls and spots the question nobody asked.
-<br><sub>React, Express, PostgreSQL</sub>
-<br><a href="https://github.com/suneater003/Project_Argus">See the code</a> or <a href="https://project-argus-chi.vercel.app">open the live site</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/Aura-Mental-Health-System"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-aura.png" width="100%" alt="Pixel art of a small boat on a still lake"></a>
-<br><b>Aura</b>
-<br>A calm corner for the hard days: moods, small games, a gentle chat.
-<br><sub>React, Node.js, FastAPI</sub>
-<br><a href="https://github.com/suneater003/Aura-Mental-Health-System">See the code</a> or <a href="https://aura-mental-health-system.vercel.app">open the live site</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/clarify"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-clarify.png" width="100%" alt="Pixel art of three doors marked yes, maybe and no"></a>
-<br><b>Clarify</b>
-<br>Paste a claim. It holds up, falls apart, or stays honestly unsettled.
-<br><sub>Python, FastAPI, React</sub>
-<br><a href="https://github.com/suneater003/clarify">See the code</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/suneater003/artisti-new"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-artisti.png" width="100%" alt="Pixel art of painted houses under a rainbow"></a>
-<br><b>Artisti</b>
-<br>The online home of the SMIT art club I used to lead. Paint included.
-<br><sub>React, React Router</sub>
-<br><a href="https://github.com/suneater003/artisti-new">See the code</a> or <a href="https://artisti-new.vercel.app">open the live site</a>
-</td>
-</tr>
-</table>
-
-### Out in the real world
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://www.techadrishta.in"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-adrishta.png" width="100%" alt="Pixel art of a robot on a festival stage"></a>
-<br><b>Tech Adrishta</b>
-<br>SMIT’s tech festival, from website to registrations. Built with a team.
-<br><sub>Next.js, Prisma, PostgreSQL</sub>
-<br><a href="https://www.techadrishta.in">Visit the site</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://www.sakhigrihudhyog.org"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/scene-sakhi.png" width="100%" alt="Pixel art of a cottage in the sun"></a>
-<br><b>Sakhi Grih Udhyog</b>
-<br>A new NGO needed a home online. I led the team of four who built it.
-<br><sub>React, TypeScript, Vite</sub>
-<br><a href="https://www.sakhigrihudhyog.org">Visit the site</a>
-</td>
-</tr>
-</table>
-
-## What I work with
-
-<table>
-<tr><td width="236"><b>Screen</b></td><td width="610">React, TypeScript, Tailwind CSS, UI/UX design</td></tr>
-<tr><td><b>Server</b></td><td>Node.js, Express, NestJS, Socket.IO, Python, FastAPI</td></tr>
-<tr><td><b>Data</b></td><td>PostgreSQL, MongoDB, Prisma</td></tr>
-<tr><td><b>Checks</b></td><td>Functional testing, API testing, Postman, security testing, OWASP Top 10</td></tr>
-</table>
-
-## Say hello
-
-<picture><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/sun/sun.svg" width="300" align="left" alt="A sun made of 64 dots that visitors paint one at a time."></picture>
-
-**I&nbsp;gave&nbsp;this&nbsp;page one colour, because Aditya means sun. Visitors bring the others.**
-
-Paint the next dot <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20red&body=Submit%20this%20as%20it%20is%2C%20and%20a%20red%20dot%20will%20be%20painted%20for%20you.">red</a>, <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20orange&body=Submit%20this%20as%20it%20is%2C%20and%20an%20orange%20dot%20will%20be%20painted%20for%20you.">orange</a>, <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20yellow&body=Submit%20this%20as%20it%20is%2C%20and%20a%20yellow%20dot%20will%20be%20painted%20for%20you.">yellow</a>, <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20pink&body=Submit%20this%20as%20it%20is%2C%20and%20a%20pink%20dot%20will%20be%20painted%20for%20you.">pink</a>, <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20teal&body=Submit%20this%20as%20it%20is%2C%20and%20a%20teal%20dot%20will%20be%20painted%20for%20you.">teal</a> or <a href="https://github.com/suneater003/suneater003/issues/new?title=Paint%20the%20sun%3A%20violet&body=Submit%20this%20as%20it%20is%2C%20and%20a%20violet%20dot%20will%20be%20painted%20for%20you.">violet</a>.
-
-Your colour opens a ready-made GitHub issue. Submit it, and a small robot paints your dot and signs it with your username in about five minutes. Everyone gets three.
-
-<sub>See <a href="./sun/paint.py">how it paints</a>, <a href="./sun/test_paint.py">the tests that try to break it</a> and <a href="./.github/workflows/paint-the-sun.yml">the robot</a>.</sub>
+I also paint. It taught me balance, colour and when to stop, and I plan screens on paper before I write any code.
 
 <br clear="all">
 
-<table>
-<tr><td width="236"><b>A role</b></td><td width="610"><a href="mailto:aditya1raj003@gmail.com?subject=A%20role%20for%20you">Email me</a> or message me on <a href="https://www.linkedin.com/in/aditya-raj-2686772b8/">LinkedIn</a></td></tr>
-<tr><td><b>An idea</b></td><td><a href="mailto:aditya1raj003@gmail.com?subject=What%20if%20we%20built...&body=Hi%20Aditya%2C%0A%0AThe%20idea%3A%0AThe%20strange%20part%3A%0AWhere%20I%27m%20stuck%3A%0A">Pitch it to me</a>, the stranger the better</td></tr>
-<tr><td><b>A bug</b></td><td><a href="https://github.com/suneater003/suneater003/issues/new?title=I%20broke%20...&body=%2A%2AWhich%20project%2A%2A%0A%0A%2A%2AWhat%20I%20did%2A%2A%0A%0A%2A%2AWhat%20I%20expected%2A%2A%0A%0A%2A%2AWhat%20happened%2A%2A%0A">Tell me what broke</a>. If it’s a security problem, please <a href="mailto:aditya1raj003@gmail.com?subject=Security%20problem">email me privately</a></td></tr>
-<tr><td><b>Anything else</b></td><td><a href="https://github.com/suneater003/suneater003/issues/new?title=What%20if...">Ask me here</a> or find me on <a href="https://www.instagram.com/aditya_raj645">Instagram</a></td></tr>
-</table>
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/built.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/built.webp" width="100%" alt="Things I’ve built. A torn note beside it reads: I build things, then find out how they break."></picture></h3>
+
+<a href="https://github.com/suneater003/neuroforge"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/neuroforge.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/neuroforge.webp" width="430" align="left" alt="A painted tree of nerves with a crown of blue, pink and teal leaves. A slow brain wave runs along one root and a muscle burst along another."></picture></a>
+<br><br><br>
+<h3><a href="https://github.com/suneater003/neuroforge">NeuroForge</a></h3>
+
+A hybrid EEG–EMG digital twin: grow a 3D tree with simulated brain and muscle signals. No mouse needed.
+
+<sub>Python, NumPy, SciPy, Pygame, Unity</sub>
+
+<a href="https://github.com/suneater003/neuroforge">See the code</a>
+
+<br clear="all">
+
+<a href="https://github.com/suneater003/Sentinel-X"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/sentinel-x.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/sentinel-x.webp" width="480" align="right" alt="A paper message torn into drifting pieces. The coloured route drawn across it breaks at every gap, and two pieces are missing."></picture></a>
+<br><br>
+<h3><a href="https://github.com/suneater003/Sentinel-X">Sentinel-X</a></h3>
+
+Five roles share one fictional crisis, and the reports arrive late, wrong or not at all. Decide anyway, then replay it.
+
+<sub>TypeScript, React, Express, Socket.IO</sub>
+
+<a href="https://github.com/suneater003/Sentinel-X">See the code</a>
+
+<br clear="all">
+
+<p><a href="https://github.com/suneater003/Project_Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/argus.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/argus.webp" width="100%" alt="A wide painted eye whose lids are long ribbons of colour, with a ringed iris in blue, violet and amber"></picture></a></p>
+
+<h3 align="center"><a href="https://github.com/suneater003/Project_Argus">Project Argus</a></h3>
+
+<p align="center">Listens in on sales calls, checks them against the MEDDIC checklist and spots the question nobody asked.</p>
+
+<p align="center"><sub>React, Express, PostgreSQL, Prisma, Whisper</sub><br><a href="https://github.com/suneater003/Project_Argus">See the code</a> or <a href="https://project-argus-chi.vercel.app">open the live site</a></p>
+
+<a href="https://github.com/suneater003/Aura-Mental-Health-System"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/aura.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/aura.webp" width="430" align="left" alt="The sun going down behind soft clouds, over slow waves of blue, teal and violet paint"></picture></a>
+<br><br><br>
+<h3><a href="https://github.com/suneater003/Aura-Mental-Health-System">Aura</a></h3>
+
+A calm corner for the hard days: moods, small games, a gentle chat. It keeps you company and doesn’t replace care.
+
+<sub>React, Node.js, MongoDB, FastAPI</sub>
+
+<a href="https://github.com/suneater003/Aura-Mental-Health-System">See the code</a> or <a href="https://aura-mental-health-system.vercel.app">open the live site</a>
+
+<br clear="all">
+
+<p><a href="https://github.com/suneater003/clarify"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/clarify.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/clarify.webp" width="100%" alt="A tangle of brush strokes that settles into one line and closes into a circle with a tick inside"></picture></a></p>
+
+<h3 align="right"><a href="https://github.com/suneater003/clarify">Clarify</a></h3>
+
+<p align="right">Paste a claim, a link or a screenshot. It holds up, falls apart, or stays honestly unsettled.</p>
+
+<p align="right"><sub>Python, FastAPI, FAISS, React</sub><br><a href="https://github.com/suneater003/clarify">See the code</a></p>
+
+<a href="https://github.com/suneater003/artisti-new"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/artisti.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/artisti.webp" width="400" align="right" alt="A large pink flower dripping wet paint, above a brush that is still sweeping colour across the page"></picture></a>
+<br><br><br><br>
+<h3><a href="https://github.com/suneater003/artisti-new">Artisti</a></h3>
+
+The online home of the SMIT art club I used to lead. Paint included.
+
+<sub>React, React Router</sub>
+
+<a href="https://github.com/suneater003/artisti-new">See the code</a> or <a href="https://artisti-new.vercel.app">open the live site</a>
+
+<br clear="all">
+
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/tools.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/tools.webp" width="100%" alt="What I work with"></picture></h3>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/strands.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/strands.webp" width="380" align="left" alt="The tail splits into six coloured strands, one for each group of tools"></picture>
+<b>Languages</b><br>Python, TypeScript, JavaScript, C#
+
+<b>Frontend</b><br>React, Next.js, Tailwind CSS, Vite
+
+<b>Backend</b><br>Node.js, Express, FastAPI, NestJS, Socket.IO
+
+<b>Databases</b><br>PostgreSQL, MongoDB, Prisma
+
+<b>AI and ML</b><br>Gemini, Whisper, Hugging Face, NumPy, SciPy
+
+<b>Tools and platforms</b><br>Git, GitHub, Unity, Postman, Vercel
+
+<br clear="all">
+
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/path.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/path.webp" width="100%" alt="Experience and learning"></picture></h3>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/hunt.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/hunt.webp" width="360" align="right" alt="A smaller Sun Eater chasing a little sun, with four more already glowing inside its winding tail"></picture>
+**Aibi Tech**, two internships, 15 May to 15 August 2026<br>
+As a solutions and documentation engineer, I worked on the backend of a ticket management system with NestJS and WebSockets. In QA, I tested three applications by hand and wrote bug reports a developer can act on in one read.
+
+**Sakhi Grih Udhyog Foundation**, lead intern, 24 April to 24 May 2026<br>
+A new NGO needed a home online. I led the team of four who [built it](https://www.sakhigrihudhyog.org).
+
+**Tech Adrishta**, SMIT’s tech festival<br>
+[The festival site](https://www.techadrishta.in), from the front page to registrations, built with a team.
+
+**Still learning**<br>
+Cyber, data and technology risk through PwC’s Launchpad programme, and security testing against the OWASP Top 10.
+
+<br clear="all">
+
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/curious.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/curious.webp" width="100%" alt="Still curious? The Sun Eater rests its chin on the mountains and looks up at the next sun."></picture></h3>
+
+I’m looking for my **first full-time role** in development, QA or security, from July 2027. If you have one, or an idea strange enough to chew on, I’d like to hear about it.
+
+<p align="center">
+<a href="mailto:aditya1raj003@gmail.com?subject=A%20role%20for%20you"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-email.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-email.webp" width="160" alt="Email me"></picture></a>
+<a href="https://www.linkedin.com/in/aditya-raj-2686772b8/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-linkedin.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-linkedin.webp" width="155" alt="LinkedIn"></picture></a>
+<a href="https://github.com/suneater003?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/to-github.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/to-github.webp" width="139" alt="GitHub"></picture></a>
+</p>
+
+<sub>Every picture here is drawn by code. <a href="./art">See how the Sun Eater is painted</a>.</sub>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Sun Eater artwork</title>
+<style>@font-face{font-family:Archivo;src:url(fonts/Archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:'Caveat Brush';src:url(fonts/CaveatBrush.ttf)}
+body{margin:0;padding:24px;font:16px/1.5 Archivo,sans-serif}main{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}figure{margin:0}canvas{display:block;max-width:100%}</style>
+<main id="m"></main>
+<script src="themes.js"></script><script src="brushes.js"></script><script src="eater.js"></script><script src="scenes.js"></script>
+<script>
+// index.html?theme=pastel&only=hero,aura&scale=2 previews the pictures. build.cjs uses the same page to save them.
+const q=new URLSearchParams(location.search);D=+(q.get('scale')||1.5);
+async function ready(){await Promise.all(['900 40px Archivo','40px Caveat Brush'].map(f=>document.fonts.load(f)));await document.fonts.ready}
+function draw(name,theme){const[w,h,f]=SCENES[name],g=sheet(w,h);f(g,themed(theme));if(!name.startsWith('to-'))melt(g,{top:9,bottom:9,left:9,right:9});return g.canvas}
+async function picture(name,theme){D=2;await ready();return draw(name,theme).toDataURL('image/png').split(',')[1]}
+(async()=>{if(q.has('quiet')){window.done=1;return}const t=q.get('theme')||'cosmic';document.body.style.background=q.get('page')||THEMES[t].page;await ready();for(const n of(q.get('only')||Object.keys(SCENES).join()).split(',')){const t0=performance.now(),c=draw(n,t),f=document.createElement('figure');c.style.width=SCENES[n][0]+'px';f.append(c);m.append(f);console.log(n,Math.round(performance.now()-t0),'ms')}window.done=1})();
+</script></html>
