@@ -50,7 +50,7 @@ Scenes only use colour names such as `coral` or `teal`, never a fixed value. Tha
 
 The tail is one brush, `ribbon()`, used everywhere: it is also the eyelids in Argus, the waves in Aura, the tangle in Clarify, the roots in NeuroForge and the six strands beside the tools.
 
-`strands` is 372 pixels tall because it stands beside six lines of text that are 64 pixels apart on GitHub. If a group of tools is added or removed, change the spacing in `scenes.js` to match.
+`strands` stands beside six groups of text that are 58 pixels apart on the GitHub profile page. It is painted with 64 pixels between strands and shown 344 pixels wide instead of 380, which brings them level. If a group of tools is added or removed, change the spacing in `scenes.js` to match.
 
 ## Credits
 

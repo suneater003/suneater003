@@ -87,7 +87,7 @@ The online home of the SMIT art club I used to lead. Paint included.
 
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/tools.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/tools.webp" width="100%" alt="What I work with"></picture></h3>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/strands.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/strands.webp" width="380" align="left" alt="The tail splits into six coloured strands, one for each group of tools"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/cosmic/strands.webp"><img src="https://raw.githubusercontent.com/suneater003/suneater003/main/assets/sun-eater/pastel/strands.webp" width="344" align="left" alt="The tail splits into six coloured strands, one for each group of tools"></picture>
 <b>Languages</b><br>Python, TypeScript, JavaScript, C#
 
 <b>Frontend</b><br>React, Next.js, Tailwind CSS, Vite
