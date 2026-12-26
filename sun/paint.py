@@ -16,19 +16,19 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 COLOURS = {
-    "red": "#ff2747",
-    "orange": "#ff7417",
-    "yellow": "#ffc21a",
-    "pink": "#ff2f8f",
-    "teal": "#14d9d0",
-    "violet": "#7a4bff",
+    "red": "#e5383b",
+    "orange": "#f2600c",
+    "yellow": "#eda200",
+    "pink": "#e8488a",
+    "teal": "#12a594",
+    "violet": "#7c5cff",
 }
 MAX_PER_PERSON = 3
 TITLE = re.compile(r"Paint the sun: (red|orange|yellow|pink|teal|violet)", re.IGNORECASE)
 USERNAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 
-W, H, CX, CY = 1280, 640, 640, 320
-INK = "#0b0b14"
+W, H, CX, CY = 640, 760, 320, 300
+SUN = COLOURS["orange"]
 
 
 class Rejected(Exception):
@@ -41,7 +41,7 @@ def paint(state, title, username):
     """Return a new state with one more piece painted, or raise Rejected."""
     match = TITLE.fullmatch(title.strip())
     if not match:
-        raise Rejected("I couldn't read that colour. Please use one of the paint cans on my profile.")
+        raise Rejected("I couldn't read that colour. Please use one of the colour links on my profile.")
     if not USERNAME.fullmatch(username):
         raise Rejected("I couldn't read your username, so nothing was painted.")
 
@@ -63,118 +63,48 @@ def n(value):
     return f"{value:.1f}".rstrip("0").rstrip(".")
 
 
-def at(radius, degrees):
-    a = math.radians(degrees - 90)
-    return CX + radius * math.cos(a), CY + radius * math.sin(a)
-
-
-def xy(point):
-    return f"{n(point[0])} {n(point[1])}"
-
-
-def petal(r1, r2, angle, spread):
-    """A petal pointing away from the centre."""
-    mid = (r1 + r2) / 2
-    return (f"M{xy(at(r1, angle))}C{xy(at(r1 + (mid - r1) * .5, angle - spread))} {xy(at(mid, angle - spread))} {xy(at(r2, angle))}"
-            f"C{xy(at(mid, angle + spread))} {xy(at(r1 + (mid - r1) * .5, angle + spread))} {xy(at(r1, angle))}Z")
-
-
-def flame(r1, r2, angle, half, lean):
-    """A curved ray."""
-    a, b, tip = at(r1, angle - half), at(r1, angle + half), at(r2, angle + lean)
-    m = (r1 + r2) / 2
-    return (f"M{xy(a)}C{xy(at(m, angle - half - lean * .7))} {xy(at(m, angle - half * .2 + lean * .6))} {xy(tip)}"
-            f"C{xy(at(m, angle + half * .9 + lean * .5))} {xy(at(m, angle + half * 1.1 - lean * .5))} {xy(b)}Z")
-
-
-def wedge(r1, a1, a2):
-    """A slice of sky, from the rays out past the edge of the picture."""
-    far = 900
-    return f"M{xy(at(r1, a1))}L{xy(at(far, a1))}L{xy(at(far, a2))}L{xy(at(r1, a2))}A{r1} {r1} 0 0 0 {xy(at(r1, a1))}Z"
-
-
 def lay_out():
-    """Every paintable piece, in the order it gets painted: from the middle outwards."""
-    pieces = []
-    for i in range(12):
-        pieces.append(("inner", petal(80, 156, i * 30, 17), petal(98, 142, i * 30, 8)))
-    for i in range(12):
-        pieces.append(("outer", petal(106, 208, i * 30 + 15, 16), petal(146, 194, i * 30 + 15, 7)))
-    for i in range(24):
-        long = i % 2 == 0
-        pieces.append(("ray", flame(170, 308 if long else 262, i * 15, 7.4, 6), ""))
-    for i in range(16):
-        pieces.append(("sky", wedge(150, i * 22.5, (i + 1) * 22.5), ""))
-    return pieces
+    """Every paintable dot, in the order it gets painted: the disc from the middle outwards, then twelve rays."""
+    gap = 47
+    disc = [((x - 3.5) * gap, (y - 3.5) * gap) for y in range(8) for x in range(8)]
+    disc = [d for d in disc if math.hypot(*d) < 4.2 * gap]
+    disc.sort(key=lambda d: (round(math.hypot(*d)), math.atan2(d[0], -d[1]) % math.tau))
+    rays = [(262 * math.sin(math.tau * i / 12), -262 * math.cos(math.tau * i / 12)) for i in range(12)]
+    return [(CX + x, CY + y) for x, y in disc + rays]
 
 
 PIECES = lay_out()
-DRAW_ORDER = ("sky", "ray", "outer", "inner")
-
-
-def mix(a, b, t):
-    pair = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(*pair))
 
 
 def draw(state):
+    """No background, and only colours that stay readable on GitHub's light and dark pages."""
     done = state["pieces"]
     total = len(PIECES)
-    out = []
-    for kind in DRAW_ORDER:
-        if kind == "ray":  # stars and glow sit on the sky, behind the sun
-            out.append("".join(f'<circle class="star" style="animation-delay:{n(-i * .7)}s" cx="{i * 397 % 1240 + 20}" cy="{i * 211 % 600 + 20}" r="{n(2 + i % 3)}" fill="#fff"/>' for i in range(34)))
-            out.append(f'<circle cx="{CX}" cy="{CY}" r="{n(420 + 240 * len(done) / total)}" fill="url(#glow)"/>')
-        if kind == "outer":
-            out.append(f'<circle cx="{CX}" cy="{CY}" r="188" fill="#12093f" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>')
-        for i, (k, shape, detail) in enumerate(PIECES):
-            if k != kind:
-                continue
-            if i < len(done):
-                base = COLOURS[done[i]["colour"]]
-                fill = mix(base, INK, .30 if i % 2 else .16) if k == "sky" else mix(base, "#ffffff", .18 if i % 2 else 0)
-                edge, inner = ("#ffffff", .5) if k != "sky" else (INK, .4)
-                out.append(f'<path d="{shape}" fill="{fill}" stroke="{edge}" stroke-width="{3 if k != "sky" else 4}"/>')
-                if detail:
-                    out.append(f'<path d="{detail}" fill="#fff" fill-opacity="{inner}"/>')
-            else:
-                fill = {"sky": "#1a1050" if i % 2 else "#22146a", "ray": "#2c1a8c", "outer": "#3a23b0", "inner": "#4a2fd0"}[k]
-                line = {"sky": "#4a37b8", "ray": "#ff7ac8", "outer": "#ffc21a", "inner": "#54e6ff"}[k]
-                out.append(f'<path d="{shape}" fill="{fill}" stroke="{line}" stroke-width="{2 if k == "sky" else 3.5}"/>')
-                if detail:
-                    out.append(f'<path d="{detail}" fill="none" stroke="{line}" stroke-opacity=".55" stroke-width="2"/>')
-    if len(done) < total:  # the piece the next visitor will paint
-        out.append(f'<path class="next" d="{PIECES[len(done)][1]}" fill="#fff" stroke="#fff" stroke-width="5"/>')
+    dots = []
+    for i, (x, y) in enumerate(PIECES):
+        if i < len(done):
+            dots.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="20" fill="{COLOURS[done[i]["colour"]]}"/>')
+        elif i == len(done):  # the dot the next visitor will paint
+            dots.append(f'<circle class="next" cx="{n(x)}" cy="{n(y)}" r="18" fill="{SUN}" fill-opacity=".25" stroke="{SUN}" stroke-width="4"/>')
+        else:
+            dots.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="7" fill="{SUN}" fill-opacity=".6"/>')
+    for i in range(12):  # small dots that finish each ray
+        a = math.tau * i / 12
+        dots.append(f'<circle cx="{n(CX + 294 * math.sin(a))}" cy="{n(CY - 294 * math.cos(a))}" r="4" fill="{SUN}"/>')
 
-    core = "".join(f'<path d="{petal(34, 96, i * 45, 17)}" fill="{"#ffc21a" if i % 2 else "#ff7417"}" stroke="#fff" stroke-width="3"/>' for i in range(8))
-    core = f'<circle cx="{CX}" cy="{CY}" r="92" fill="#ff2747" stroke="#fff" stroke-width="4"/>{core}<circle cx="{CX}" cy="{CY}" r="38" fill="#ffe14a" stroke="#fff" stroke-width="4"/>'
-
-    def label(x, y, lines, anchor):
-        width = max(len(t) * s * .56 for t, s in lines) + 40
-        height = sum(s * 1.35 for _, s in lines) + 22
-        left = x if anchor == "start" else x - width
-        rows, ty = "", y + 8
-        for t, s in lines:
-            ty += s * 1.22
-            rows += f'<text x="{n(left + 20)}" y="{n(ty)}" font-size="{s}">{t}</text>'
-        return f'<path d="M{n(left)} {y}h{n(width)}l-5 {n(height * .3)}l6 {n(height * .35)}l-4 {n(height * .35)}h-{n(width - 5)}l5 -{n(height * .4)}l-6 -{n(height * .3)}Z" fill="#fff"/>{rows}'
-
-    count = f"All {total} pieces painted" if len(done) == total else f"{len(done)} of {total} pieces painted"
-    labels = label(30, 536, [(count, 38)], "start")
+    count = f"All {total} dots painted" if len(done) == total else f"{len(done)} of {total} dots painted"
+    lines = [(count, 40)]
     if done:
-        labels += label(1250, 536, [(f"Last hello: {done[-1]['by']}", 38)], "end")
-    alt = f"A sun made of {total} pieces that visitors paint one at a time. {count}."
+        last = f"Last hello: {done[-1]['by']}"
+        lines.append((last, min(34, (W - 20) / (len(last) * .58))))
+    text = "".join(f'<text x="{CX}" y="{654 + i * 50}" font-size="{n(size)}">{line}</text>' for i, (line, size) in enumerate(lines))
+    alt = f"A sun made of {total} dots that visitors paint one at a time. {count}."
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}"><title>{alt}</title>'
-        '<defs><clipPath id="card"><rect width="1280" height="640" rx="26"/></clipPath>'
-        '<radialGradient id="glow"><stop stop-color="#ffc21a" stop-opacity=".9"/><stop offset=".5" stop-color="#ff2f8f" stop-opacity=".42"/><stop offset="1" stop-color="#ff2f8f" stop-opacity="0"/></radialGradient></defs>'
-        '<style>.next{animation:n 1.6s ease-in-out infinite}@keyframes n{0%,100%{fill-opacity:.12}50%{fill-opacity:.85}}'
-        '.star{animation:s 4s ease-in-out infinite}@keyframes s{50%{opacity:.15}}'
-        '.core{transform-origin:640px 320px;animation:t 40s linear infinite}@keyframes t{to{transform:rotate(360deg)}}'
-        "text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;fill:#0b0b14}"
-        '@media(prefers-reduced-motion:reduce){*{animation:none!important}.next{fill-opacity:.5}}</style>'
-        f'<g clip-path="url(#card)"><rect width="{W}" height="{H}" fill="{INK}"/>'
-        f'{"".join(out)}<g class="core">{core}</g>{labels}</g></svg>\n'
+        '<style>.next{animation:n 1.6s ease-in-out infinite}@keyframes n{0%,100%{fill-opacity:.1}50%{fill-opacity:.9}}'
+        f"text{{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;text-anchor:middle;fill:{SUN}}}"
+        '@media(prefers-reduced-motion:reduce){.next{animation:none}}</style>'
+        f'{"".join(dots)}{text}</svg>\n'
     )
 
 
