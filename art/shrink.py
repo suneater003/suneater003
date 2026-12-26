@@ -1,11 +1,11 @@
-"""Turns the painted PNGs into small WebP files. build.cjs runs this for you. Needs Pillow."""
+"""Turns the painted PNGs into small AVIF and WebP files. build.cjs runs this for you. Needs Pillow 11.3 or newer."""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
 
-# name prefix: (pixels per README pixel, colour quality, transparency quality)
+# name prefix: (pixels per README pixel, WebP colour quality, WebP transparency quality)
 # Below 72, soft edges have too few transparency steps and show rings. On the dark page only the glows need that.
 SETTINGS = {
     "hero": (1.25, 42, 72),
@@ -17,14 +17,23 @@ SETTINGS = {
 }
 OTHERS = {"cosmic": (1.3, 42, 45), "pastel": (1.3, 42, 72)}
 DRAWN_AT = 2
+# Browsers get the AVIF, which is smaller and closer to the painting. WebP is for the few that cannot read it.
+# The smallest pictures gain nothing from AVIF, so they stay WebP only.
+AVIF_QUALITY = 48
+WEBP_ONLY = ("about", "to-")
 
 
 def shrink(source: Path, target: Path) -> int:
+    """Saves the picture and returns the size of the file most browsers will load."""
     scale, quality, alpha = next((v for k, v in SETTINGS.items() if source.stem.startswith(k)), OTHERS[target.parent.name])
     image = Image.open(source).convert("RGBA")
     size = (round(image.width * scale / DRAWN_AT), round(image.height * scale / DRAWN_AT))
     target.parent.mkdir(parents=True, exist_ok=True)
-    image.resize(size, Image.LANCZOS).save(target, "WEBP", quality=quality, alpha_quality=alpha, method=6)
+    image = image.resize(size, Image.LANCZOS)
+    image.save(target, "WEBP", quality=quality, alpha_quality=alpha, method=6)
+    if not source.stem.startswith(WEBP_ONLY):
+        target = target.with_suffix(".avif")
+        image.save(target, "AVIF", quality=AVIF_QUALITY, speed=5, max_threads=2)
     return target.stat().st_size
 
 

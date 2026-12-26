@@ -9,7 +9,7 @@ The pictures in the [profile README](../README.md) are drawn by the code in this
 | [`eater.js`](eater.js) | The Sun Eater's head, with an open or closed mouth and three moods |
 | [`scenes.js`](scenes.js) | One function for each picture, with its size |
 | [`index.html`](index.html) | Shows the pictures in a browser |
-| [`build.cjs`](build.cjs), [`shrink.py`](shrink.py) | Paint every picture and save small WebP files in [`assets/sun-eater`](../assets/sun-eater) |
+| [`build.cjs`](build.cjs), [`shrink.py`](shrink.py) | Paint every picture and save small AVIF and WebP files in [`assets/sun-eater`](../assets/sun-eater) |
 
 ## Look at the pictures
 
@@ -22,7 +22,7 @@ index.html?theme=pastel&only=hero,argus
 
 ## Repaint them
 
-You need Node.js with `puppeteer-core` or `puppeteer`, Python with Pillow, and Edge or Chrome. If the browser isn't found, set `BROWSER_PATH` to its program file.
+You need Node.js with `puppeteer-core` or `puppeteer`, Python with Pillow 11.3 or newer, and Edge or Chrome. If the browser isn't found, set `BROWSER_PATH` to its program file.
 
 ```bash
 node art/build.cjs                    # every picture, both palettes
