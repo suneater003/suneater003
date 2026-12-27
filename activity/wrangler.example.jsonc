@@ -1,0 +1,11 @@
+{
+  // Copy to wrangler.jsonc and fill in database_id. There are no secrets in this file.
+  "name": "profile-activity",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": { "LOGIN": "suneater003" },
+  "d1_databases": [{ "binding": "DB", "database_name": "profile-activity", "database_id": "YOUR_DATABASE_ID" }],
+  // ask GitHub four times a day
+  "triggers": { "crons": ["17 */6 * * *"] },
+  "observability": { "enabled": false }
+}

@@ -1,0 +1,6 @@
+# your own settings and any local secrets stay out of the repository
+wrangler.jsonc
+.dev.vars*
+.env*
+.wrangler/
+node_modules/
