@@ -28,7 +28,7 @@ One row per day: the date and a number. The Worker never reads or stores an addr
 - **Contributions are not commits.** GitHub also counts issues, pull requests, reviews and new repositories. The line under the title gives the public commits separately.
 - **Private contributions** are included only because the account chooses to show them. GitHub gives their number, not what they were, so they are never labelled as commits.
 - Profile views are never added to contributions.
-- GitHub is asked four times a day. If an answer is missing or incomplete, the last good one stays, with its date.
+- GitHub is asked once an hour, and a drawn picture may be kept for 30 minutes, so a new contribution normally shows within an hour and a half. If an answer is missing or incomplete, the last good one stays, with its date.
 
 To see how the last refresh went:
 
@@ -59,7 +59,7 @@ You need a free Cloudflare account and a GitHub token.
    npx wrangler secret put GITHUB_TOKEN
    ```
 
-The contribution picture appears after the next scheduled refresh, within six hours.
+The contribution picture appears after the next scheduled refresh, within an hour.
 
 ## Test it
 

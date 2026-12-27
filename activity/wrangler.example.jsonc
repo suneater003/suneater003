@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "vars": { "LOGIN": "suneater003" },
   "d1_databases": [{ "binding": "DB", "database_name": "profile-activity", "database_id": "YOUR_DATABASE_ID" }],
-  // ask GitHub four times a day
-  "triggers": { "crons": ["17 */6 * * *"] },
+  // ask GitHub once an hour
+  "triggers": { "crons": ["17 * * * *"] },
   "observability": { "enabled": false }
 }

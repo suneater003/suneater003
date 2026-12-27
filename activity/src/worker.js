@@ -8,7 +8,7 @@ const PER_MINUTE=60; // never count faster than this, whoever is asking
 const DAY=864e5,today=()=>new Date().toISOString().slice(0,10);
 const theme=url=>url.searchParams.get('theme')=='light'?'light':'dark';
 const svg=(body,cache)=>new Response(body,{headers:{'Content-Type':'image/svg+xml; charset=utf-8','Cache-Control':cache,'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
-const FRESH='no-cache, no-store, must-revalidate, max-age=0',SHORT='public, max-age=300',HOURS='public, max-age=21600';
+const FRESH='no-cache, no-store, must-revalidate, max-age=0',SHORT='public, max-age=300',HALF_HOUR='public, max-age=1800';
 
 // README pictures always arrive through GitHub's image proxy, which hides the reader completely. Anything that comes
 // another way (search engines, scripts, someone opening the picture itself) still gets the picture but isn't counted.
@@ -48,7 +48,7 @@ export default{
   if(url.pathname=='/contributions.svg'){
    try{const row=await env.DB.prepare("SELECT value FROM facts WHERE name='contributions'").first();
     if(!row)return svg(resting(look,'contributions','Waiting for the first answer from GitHub.'),FRESH);
-    const d=JSON.parse(row.value);return svg(velocity({...d,today:d.updated,theme:look}),HOURS)}
+    const d=JSON.parse(row.value);return svg(velocity({...d,today:d.updated,theme:look}),HALF_HOUR)}
    catch(e){console.error('contributions:',e.message);return svg(resting(look,'contributions','This picture is resting. It will be back.'),FRESH)}}
   return new Response('Not found',{status:404})},
  async scheduled(event,env){
