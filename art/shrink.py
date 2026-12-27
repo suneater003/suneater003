@@ -20,6 +20,9 @@ DRAWN_AT = 2
 # Browsers get the AVIF, which is smaller and closer to the painting. WebP is for the few that cannot read it.
 # The smallest pictures gain nothing from AVIF, so they stay WebP only.
 AVIF_QUALITY = 48
+# The two big light scenes have a lot of see-through brushwork. 42 looks the same there and saves about 20 KB each.
+AVIF_LIGHT_SCENE = 42
+LIGHT_SCENES = ("hero", "curious")
 WEBP_ONLY = ("about", "to-")
 
 
@@ -33,7 +36,8 @@ def shrink(source: Path, target: Path) -> int:
     image.save(target, "WEBP", quality=quality, alpha_quality=alpha, method=6)
     if not source.stem.startswith(WEBP_ONLY):
         target = target.with_suffix(".avif")
-        image.save(target, "AVIF", quality=AVIF_QUALITY, speed=5, max_threads=2)
+        light_scene = target.parent.name == "pastel" and target.stem in LIGHT_SCENES
+        image.save(target, "AVIF", quality=AVIF_LIGHT_SCENE if light_scene else AVIF_QUALITY, speed=5, max_threads=2)
     return target.stat().st_size
 
 

@@ -6,7 +6,7 @@ The pictures in the [profile README](../README.md) are drawn by the code in this
 |---|---|
 | [`themes.js`](themes.js) | The two palettes |
 | [`brushes.js`](brushes.js) | Brushes: silk ribbons, dry strokes, sky, clouds, mountains, the sun, torn paper and lettering |
-| [`eater.js`](eater.js) | The Sun Eater's head, with an open or closed mouth and three moods |
+| [`eater.js`](eater.js) | The Sun Eater, from crest to tail tip, with an open or closed mouth and three moods |
 | [`scenes.js`](scenes.js) | One function for each picture, with its size |
 | [`index.html`](index.html) | Shows the pictures in a browser |
 | [`build.cjs`](build.cjs), [`shrink.py`](shrink.py) | Paint every picture and save small AVIF and WebP files in [`assets/sun-eater`](../assets/sun-eater) |
@@ -43,12 +43,14 @@ Scenes only use colour names such as `coral` or `teal`, never a fixed value. Tha
 
 | Picture | Pose |
 |---|---|
-| `hero` | Eating the sun, while its light becomes the tail |
-| `rest` | Asleep on its own tail, with dinner still glowing in one cheek |
-| `hunt` | Small, and chasing the next bright thing |
-| `curious` | Chin on the mountains, looking up |
+| `hero` | Holding the sun in its mouth, with six small suns along its tail, one for each project |
+| `rest` | Asleep on its own coiled tail, which curls up and inward beside it, with dinner still glowing in one cheek |
+| `hunt` | Small, and chasing the next bright thing, with four suns already glowing inside it |
+| `curious` | Rising from behind the mountains, looking up at the next sun |
 
-The tail is one brush, `ribbon()`, used everywhere: it is also the eyelids in Argus, the waves in Aura, the tangle in Clarify, the roots in NeuroForge and the six strands beside the tools.
+Every pose is put together from the same parts: a smooth crescent head with a hooked upper lip, a cream eye under a heavy blue lid, long leaf-shaped plumes with thin gold edges, a slim neck, and one long body that ends in a curl.
+
+The body is one brush, `ribbon()`, used everywhere: it is also the eyelids in Argus, the waves in Aura, the tangle in Clarify, the roots in NeuroForge and the six strands beside the tools.
 
 `strands` stands beside six groups of text that are 58 pixels apart on the GitHub profile page. It is painted with 64 pixels between strands and shown 344 pixels wide instead of 380, which brings them level. If a group of tools is added or removed, change the spacing in `scenes.js` to match.
 

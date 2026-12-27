@@ -10,30 +10,43 @@ const skyCol=(th,cx,cy,reach)=>(x,y)=>{const n=noise(x*.007+3,y*.010+9),d=hypot(
 const night=(g,th,cx,cy,r,o={})=>air(g,th,{wash:th.night,washAlpha:th.light?.0:.97,soft:24,margin:54,n:round(g.W*g.H/(th.light?1500:900)),len:190,w:th.light?15:12,flow:drift(cx,cy,r),col:skyCol(th,cx,cy,o.reach||560),alpha:th.light?.55:.75,full:th.light?1.1:1.5,relief:th.light?.25:.5,...o});
 const L2=(th,dark,light)=>th.light?light:dark;
 
-SCENES.hero=[900,650,(g,th)=>{reseed(41);const hx=638,hy=228,s=.93;
- night(g,th,738,232,250);dust(g,th,40,24,820,560,150,.05);
- // the tail leaves the back of the head, crosses the page and comes round again
- ribbon(g,th,[[548,300,74],[460,392,66],[325,436,46],[180,452,38],[74,498,32],[66,572,27],[190,600,27],[360,576,30],[560,582,32],[720,608,26],[862,574,10]],{bands:[[0,'lavender blue indigo violet blue'],[.35,'pink violet blue teal indigo'],[.6,'coral magenta violet blue teal'],[1,'amber coral magenta violet']],fray:[8,110],shadow:16,folds:1.7,loose:34});
- // light pours out of the sun and joins it
- drawHead(g,th,{x:hx,y:hy,s,sun:1,eye:'smug'});
- for(let k=0;k<26;k++){const a=rr(-2.7,-.2),q=rr(16,60),P=[];for(let i=0;i<=5;i++){const t=i/5,A=a+t*rr(1.2,1.5),z=q*(1+t*.55);P.push([724+cos(A)*z,232+sin(A)*z*.95,rr(1.2,3.4)*sin(PI*cl(t*.8+.15))])}mark(g,th,P,mix(th.ivory,pick([th.amber,th.gold,th.orange]),rnd()),{dry:.25,full:3,alpha:.9,step:4})}
- ribbon(g,th,[[702,236,9],[730,206,17],[776,200,25],[818,226,28],[842,300,29],[792,392,38],[664,440,44],[520,474,42],[380,526,34],[240,526,24],[128,482,8]],{bands:[[0,'ivory amber amber orange'],[.2,'amber orange coral magenta'],[.5,'coral pink violet blue teal'],[.8,'amber pink violet blue'],[1,'pink violet']],fray:[150,120],shadow:12,folds:1.8,loose:30,stray:.7});
- // the name
+// the torn name and its notes. Reseeded, so the lettering never changes when the creature does
+const letters=(g,th)=>{reseed(L2(th,417095454,940806422));
  const L=[...cut('ADITYA',26,178,120,-.085,-7,[[0,.03,1.06],[2,-.03,.96,1,3],[0,.03,1.0,1,9],[6,-.04,.96],[2,.03,1.02],[-4,-.03,1.06]]),...cut('RAJ',38,308,142,-.075,-6,[[0,-.03,1],[2,.03,1.04],[-6,.05,1.06]])];
  cutout(g,th,L,{from:[182,190],to:[420,336],pieces:46,hot:[th.coral,th.orange],move:([x,y])=>{const e=pow(cl((x-250)/140),1.6)*(.5+.5*cl((300-y)/110)),fly=x>358&&y<262&&rnd()<.40;return fly?{dx:rr(14,66),dy:rr(-50,-6),turn:rr(-1.2,1.2),s:rr(.6,.95),hot:rnd()<.8,far:.5}:{dx:e*rr(0,7),dy:e*rr(-4,4),turn:e*rr(-.10,.10),hot:rnd()<.10+e*.55,far:e*.2}}});
  for(let k=0;k<12;k++){const t=rnd();shard(g,th,lerp(396,470,t)+rr(-14,14),lerp(266,140,t)+rr(-26,26),rr(5,17)*(1.1-t*.4),pick([th.coral,th.orange,th.coral,th.name]))}
  mark(g,th,[[42,360,19],[150,353,22],[290,349,22],[414,338,17]],th.orange,{to:th.amber,dry:.08,full:4.4,relief:.32,thick:1.25});
  hand(g,th,'My name means sun.',62,369,38,{rot:-.035,c:hex(L2(th,'#1A1140','#33245E'))});
  hand(g,th,'My username eats it.',618,530,33,{rot:-.05,c:th.text});
- mark(g,th,[[624,540,1],[718,537,2.6],[852,525,1]],th.coral,{dry:.05,full:4,relief:.3})}];
+ mark(g,th,[[624,540,1],[718,537,2.6],[852,525,1]],th.coral,{dry:.05,full:4,relief:.3})};
+// the colours down the body, from neck to tail tip
+const SILK=[[0,'violet indigo blue blue lavender'],[.32,'indigo blue indigo violet'],[.60,'indigo violet violet pink'],[.80,'violet magenta coral pink'],[1,'coral orange amber']];
+SCENES.hero=[900,650,(g,th)=>{reseed(41);night(g,th,748,236,250);dust(g,th,40,24,820,560,120,.03);
+ const o={x:676,y:234,s:.79,mouth:'open',mood:'calm',crest:{a:-.74,k:.46,f:2.7,L:.76}},[sx,sy]=onPage(o,BALL[0],BALL[1]),r=BALL[2]*o.s,X=[...Array(6).keys()].map(k=>196+k*103),row=591,swell=x=>25+16*X.reduce((a,b)=>a+Math.exp(-pow(abs(x-b)/33,2.6)),0),light=[.25,-.97];
+ Object.assign(o,{sunny:[sx,sy,r*.92,96,1],inside(){sun(g,th,sx,sy,r*.93,{petals:0,halo:th.light?.35:.55,reach:2});whirl(g,th,sx,sy,r*.93,{n:190,out:1.24})}});
+ wind(g,th,[[560,470,8],[660,440,20],[770,450,24],[868,410,10]],{n:26,w:.9,a:.7});
+ billow(g,th,8,566,262,96,{far:.22,light:[.6,-.8]});billow(g,th,664,482,228,72,{far:.26,light:[-.2,-.95]});
+ arc(g,th,sx,sy,136,184,0,-2.5,.95,{w:1.9,stars:[[.405,20],[.90,9]]});
+ const line=[];for(let x=132;x<=752;x+=10)line.push([x,row+3*sin(x/70),swell(x)]);
+ const C=[[622,262,72],[572,330,58],[506,390,48],[424,424,44],[336,434,45],[246,444,43],[162,456,37],[94,486,30],[58,538,26],[88,582,24],...line,[786,589,18],[818,574,13],[848,571,10],[869,588,8],[859,611,6],[835,613,4],[826,600,2]];
+ const B=body(g,th,C,{light,loose:9,stray:.45,tip:4,cap:0,point:9,bands:[[0,'violet indigo blue blue sky'],[.22,'violet blue blue indigo lavender'],[.42,'indigo blue violet pink'],[.60,'blue indigo violet pink'],[.80,'indigo violet magenta pink'],[.95,'magenta coral orange'],[1,'coral orange amber']]});
+ Object.keys(SIGNS).forEach((n,k)=>lamp(g,th,n,X[k],row+3*sin(X[k]/70),33));
+ const F=head(g,th,o);nape(g,th,B,F,{inner:44,reach:110,n:560,thick:1.2});
+ mantle(g,th,B,{sd:1,light,set:[[268,.42,176,17,.05,.30,.8],[226,.72,170,17,.10,.34,.9],[196,.12,160,16,-.02,.30,.8],[158,.52,150,16,.10,.36,.9]]});moons(g,th,B,{a:.292,b:.352,u:-.05,r:5});
+ face(g,th,o);letters(g,th)}];
 
 // asleep on its own tail, with dinner still glowing in one cheek
-SCENES.rest=[430,390,(g,th)=>{reseed(23);g.translate(430,0);g.scale(-1,1);night(g,th,215,190,330,{reach:300,n:210,len:130,margin:60});dust(g,th,30,20,370,330,60,.06);
- const B=[[0,'indigo blue violet lavender'],[.5,'blue teal indigo violet'],[1,'violet magenta indigo']];
- ribbon(g,th,[[74,300,30],[120,254,32],[215,236,33],[318,250,32],[366,300,28]],{bands:B,fray:[6,6],loose:6,folds:1.3});
- ribbon(g,th,[[108,226,46],[66,268,42],[74,318,36],[150,346,33],[250,344,31],[336,318,27],[384,268,20],[380,212,13],[346,196,7],[336,214,3]],{bands:[[0,'violet blue indigo blue'],[.45,'pink violet blue teal'],[.75,'coral magenta violet'],[1,'amber coral pink']],fray:[4,8],shadow:14,loose:16,folds:1.6});
- drawHead(g,th,{x:196,y:170,s:.64,rot:.10,mouth:'shut',eye:'shut',warm:1});
- g.scale(-1,1);g.translate(-430,0);hand(g,th,'z',72,92,36,{rot:-.12,c:th.lavender});hand(g,th,'z',50,62,26,{rot:-.16,c:th.pink});hand(g,th,'z',36,40,18,{rot:-.2,c:th.amber})}];
+SCENES.rest=[430,390,(g,th)=>{reseed(23);g.save();g.translate(430,0);g.scale(-1,1);night(g,th,215,190,330,{reach:300,n:190,len:130,margin:60});dust(g,th,30,20,370,330,46,.04);g.restore();
+ const light=[-.2,-.98],o={x:172,y:222,s:.45,flip:1,rot:-.26,mouth:'shut',mood:'rest',full:.9,smile:1.5,crest:{a:-.10,k:.50,f:1.9,L:.72,fan:.55}};
+ arc(g,th,96,120,74,78,0,-3.5,-.45,{w:1.2,dry:4,stars:[[.52,10]]});
+ billow(g,th,6,380,200,74,{far:.10,light:[.3,-.95]});billow(g,th,236,381,188,72,{far:.12,light:[-.4,-.9]});
+ const M=[[196,232,42],[244,232,42],[292,248,48],[328,284,43],[326,318,28]],T=[[150,258,16],[94,260,20],[50,294,23],[66,336,28],[138,349,37],[224,343,43],[300,320,39],[350,270,31],[372,202,25],[366,128,20],[330,66,15],[280,42,12],[238,60,10],[229,99,8],[252,121,6.5],[278,108,4.5],[275,87,2]];
+ const B=body(g,th,M,{loose:2,stray:.2,ph:4,tip:4,cap:0,warm:0,light,bands:[[0,'lavender blue blue indigo violet'],[1,'violet indigo blue indigo violet']]});
+ const under=body(g,th,[[338,308,30],[270,306,36],[190,304,36],[110,298,32],[70,298,26]],{loose:0,tip:4,cap:0,warm:0,light:[0,1],bands:[[0,'violet indigo blue indigo violet'],[1,'violet indigo blue indigo violet']]});g.save();g.clip(under.shape());g.fillStyle=rgb(th.sink,th.light?.30:.46);g.fillRect(0,0,430,390);g.restore();
+ const coil=body(g,th,T,{loose:8,stray:.4,tip:4,cap:0,point:9,light:[.2,-.98],bands:SILK});moons(g,th,coil,{a:.225,b:.335,u:.10,r:4});mantle(g,th,coil,{sd:-1,light,set:[[432,.66,108,13,.10,.42,1],[398,.34,122,14,.03,.40,.9],[366,.70,116,13,.12,.42,1]]});
+ const F=head(g,th,o);nape(g,th,B,F,{inner:22,reach:60,n:360,u:[-1,.9],under:coil.shape()});
+ face(g,th,o);
+ hand(g,th,'z',72,96,36,{rot:-.12,c:th.lavender});hand(g,th,'z',50,66,26,{rot:-.16,c:th.pink});hand(g,th,'z',36,42,18,{rot:-.2,c:th.amber})}];
 
 SCENES.about=[360,74,(g,th)=>{reseed(11);hand(g,th,'A little about me',12,50,48,{rot:-.02,c:th.text});mark(g,th,[[14,61,1.6],[130,60,3.6],[322,52,1.4]],th.coral,{to:th.amber,dry:.06,full:4,relief:.4});star(g,th,340,24,9)}];
 
@@ -139,24 +152,39 @@ SCENES.path=[900,230,(g,th)=>{reseed(52);
  for(const[x,w,h]of[[-10,330,56],[360,220,44],[580,330,60]])cloud(g,th,x,226,w,h,{ramp:L2(th,'indigo violet magenta pink','lavender pink ivory ivory')});melt(g,{bottom:36,left:70,right:70});dust(g,th,60,10,780,90,46,.12);
  label(g,th,'Experience and learning',30,26,536,88,54)}];
 // out hunting: the small one, high up, after the next bright thing
-SCENES.hunt=[360,440,(g,th)=>{reseed(29);night(g,th,180,150,10,{reach:300,n:190,len:120,margin:66});dust(g,th,24,16,312,400,64,.08);
- ribbon(g,th,[[226,150,30],[286,190,28],[300,250,24],[236,296,22],[130,318,20],[84,362,16],[140,404,12],[240,412,8],[318,392,2]],{bands:[[0,'violet blue indigo blue'],[.4,'pink violet blue teal'],[.75,'coral magenta violet'],[1,'amber coral pink']],fray:[6,60],shadow:10,loose:20,folds:1.6});
- drawHead(g,th,{x:190,y:128,s:.42,flip:1,rot:.14,eye:'look',warm:.75});
- sun(g,th,62,84,19,{petals:9,halo:.6,reach:2.8});for(const[x,y,r]of[[100,62,3],[116,96,2.2],[92,112,2.6],[126,74,1.6]])star(g,th,x,y,r*1.7,{c:th.amber});
- // what it has already eaten, still glowing
- for(const[x,y,r]of[[290,226,9],[240,294,8.5],[132,317,8],[94,366,6.5]]){glow(g,th.amber,x,y,1,r*3,.75);g.fillStyle=rgb(mix(th.amber,th.ivory,.45));g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
- cloud(g,th,8,430,196,58,{});cloud(g,th,176,432,176,46,{});melt(g,{bottom:26})}];
+SCENES.hunt=[360,440,(g,th)=>{reseed(29);night(g,th,180,150,10,{reach:300,n:170,len:120,margin:66});dust(g,th,24,16,312,400,46,.05);
+ const sx=66,sy=100,light=[-.5,-.86],o={x:198,y:130,s:.42,flip:1,rot:.22,mouth:'open',mood:'look',gaze:[19,-1],sunny:[sx,sy,20,150,.5],crest:{a:-.66,k:.46,f:2.6,L:.66}};
+ wind(g,th,[[18,190,8],[70,226,18],[130,248,16],[190,250,8]],{n:16,w:.7,a:.6});wind(g,th,[[210,330,5],[270,304,13],[330,318,8]],{n:14,w:.7,a:.6});
+ arc(g,th,sx,sy,50,54,0,.9,5.0,{w:1.1,dry:4,stars:[[.62,9]]});
+ const C=[[214,162,40],[252,212,33],[250,256,31],[204,286,32],[134,300,29],[84,330,24],[98,374,23],[176,384,24],[244,378,21],[300,356,15],[316,320,11],[294,297,8],[271,309,6],[277,329,4],[291,327,1.8]];
+ const B=body(g,th,C,{light,loose:9,stray:.45,tip:4,cap:0,point:9,bands:SILK});
+ for(const[t,r]of[[.225,8.5],[.305,8.5],[.385,8.5],[.465,8.5]]){const i=round(t*B.N),x=B.S.x[i],y=B.S.y[i];glow(g,th.amber,x,y,1,r*3,.75);sun(g,th,x,y,r,{petals:0,halo:0,pale:1})}
+ const F=head(g,th,o);nape(g,th,B,F,{inner:22,reach:56,n:360});mantle(g,th,B,{sd:-1,light:[.5,-.86],set:[[80,.62,70,9,.03,.45,.8],[58,.84,82,10,.08,.55,.8]]});face(g,th,o);
+ reseed(L2(th,253014006,1677231779));
+ sun(g,th,sx,sy,19,{petals:0,halo:.6,reach:2.8});whirl(g,th,sx,sy,19,{n:110,out:1.7,w:1.2});
+ billow(g,th,6,444,240,58,{light:[-.3,-.95]});billow(g,th,96,446,258,56,{light:[-.3,-.95]});melt(g,{bottom:22})}];
 
 // ---- still curious ----
-SCENES.curious=[900,450,(g,th)=>{reseed(84);const mx=640,my=172;night(g,th,mx,my,240,{reach:520});dust(g,th,40,20,820,300,120,.07);
- sun(g,th,mx+96,my-20,92,{petals:0,halo:.5,reach:2.2});
- for(const[y,x,w]of[[112,690,120],[214,650,150],[196,770,80]])mark(g,th,[[x-w*.6,y+6,2],[x,y,8],[x+w*.6,y-3,2]],mix(th.magenta,th.violet,rnd()*.7),{dry:.5,full:1.6,alpha:.85});
- ridge(g,th,-20,372,620,130,{n:10,ramp:L2(th,'deep indigo violet magenta coral','lavender lavender pink ivory'),mist:'violet',floor:450});ridge(g,th,420,404,500,150,{floor:450,n:8,ramp:L2(th,'night deep indigo violet pink amber','violet lavender pink amber'),mist:'indigo',side:false});
- // resting its chin on the mountains, looking at the next one
- ribbon(g,th,[[452,322,44],[380,372,46],[270,388,38],[160,366,28],[84,388,20],[40,424,6]],{bands:[[0,'violet blue indigo blue'],[.4,'pink violet blue teal'],[.8,'coral magenta violet blue'],[1,'amber coral']],fray:[6,70],shadow:14,loose:30,folds:1.7});
- drawHead(g,th,{x:500,y:270,s:.60,rot:-.24,mouth:'shut',eye:'look',warm:.6});
- for(const[x,w,h]of[[-10,330,64],[270,290,70],[530,390,84]])cloud(g,th,x,440,w,h,{});melt(g,{bottom:52,left:64,right:64});
- mark(g,th,[[48,118,30],[170,104,40],[300,100,40],[432,82,28]],th.coral,{to:th.orange,dry:.08,full:4.4,relief:.38,thick:1.25});
+SCENES.curious=[900,450,(g,th)=>{reseed(84);const sx=770,sy=130,r=50,light=[.5,-.86];night(g,th,sx,sy,230,{reach:480});dust(g,th,40,20,820,300,96,.04);
+ glow(g,th.orange,sx,sy,r,270,th.light?.18:.28);
+ constellation(g,th,[[486,46,3.6],[528,30,2.6],[572,42,4.6],[604,74,3],[606,112,3.6],[574,140,2.6]],[[0,1],[1,2],[2,3],[3,4],[4,5]],{a:.45});
+ arc(g,th,sx,sy,120,112,0,-3.5,.35,{w:1.6,stars:[[.66,14]]});
+ sun(g,th,sx,sy,r,{petals:0,halo:.55,reach:2.6});whirl(g,th,sx,sy,r,{n:170,out:1.42});
+ billow(g,th,590,250,370,62,{far:.10,light:[.1,-1]});
+ // mountains, far to near: the far ones are nearly air
+ const air=(n,k)=>mix(th[n],L2(th,mix(th.night,th.indigo,.22),[255,255,255]),k);Object.assign(th,{f0:air(L2(th,'deep','lavender'),.5),f1:air('indigo',L2(th,.52,.74)),f2:air('violet',L2(th,.50,.66)),f3:air('magenta',L2(th,.52,.62)),f4:air('coral',L2(th,.42,.55))});
+ ridge(g,th,440,430,540,226,{n:9,floor:450,ramp:'f0 f1 f2 f3 f4',mist:'f1',side:false});ridge(g,th,-60,424,470,180,{n:8,floor:450,ramp:'f0 f1 f1 f2 f3',mist:'f1'});
+ billow(g,th,560,384,420,66,{far:.14,light:[.3,-.95]});billow(g,th,-70,380,330,60,{far:.22,light:[.6,-.8]});
+ ridge(g,th,500,412,440,120,{n:9,floor:450,ramp:L2(th,'deep indigo violet magenta coral','lavender lavender pink ivory'),mist:'violet',side:false});ridge(g,th,-30,400,400,92,{n:7,floor:450,ramp:L2(th,'deep indigo violet magenta','lavender lavender pink ivory'),mist:'violet'});
+ const o={x:596,y:206,s:.45,rot:-.16,mouth:'shut',mood:'look',gaze:[19,-3],sunny:[sx,sy,r,300,.55],smile:.5,crest:{a:-.12,k:.46,f:2.1,L:.84}};
+ const C=[[600,226,54],[582,286,57],[532,344,60],[434,372,55],[322,358,43],[240,314,32],[208,254,25],[230,198,19],[280,176,15],[322,200,12],[320,240,10],[288,252,8],[266,234,5.5],[270,216,3.4],[282,214,1.6]];
+ const B=body(g,th,C,{light,loose:9,stray:.45,tip:4,cap:0,point:9,bands:SILK});
+ const F=head(g,th,o);nape(g,th,B,F,{inner:24,reach:64,n:400});
+ mantle(g,th,B,{sd:1,light:[-.3,-.95],set:[[300,.45,200,21,.10,.30,.9],[262,.75,196,21,.16,.34,1],[232,.25,190,21,.06,.32,.9],[196,.62,184,20,.16,.36,1],[164,.10,170,19,.04,.32,.9],[132,.55,164,18,.18,.40,1],[98,.15,140,16,.08,.36,.9]]});
+ face(g,th,o);
+ ridge(g,th,330,418,620,92,{n:11,floor:450,ramp:L2(th,'night deep indigo violet pink amber','violet lavender pink amber'),mist:'indigo',side:false});
+ billow(g,th,-60,462,400,58,{light:[.6,-.8]});billow(g,th,500,464,470,56,{light:[.1,-1]});melt(g,{bottom:36,left:60,right:60});
+ reseed(L2(th,1745579901,277609204));mark(g,th,[[48,118,30],[170,104,40],[300,100,40],[432,82,28]],th.coral,{to:th.orange,dry:.08,full:4.4,relief:.38,thick:1.25});
  hand(g,th,'Still curious?',70,128,72,{rot:-.07,c:hex(L2(th,'#1A1140','#33245E'))})}];
 
 // ---- links ----

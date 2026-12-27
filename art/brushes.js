@@ -19,7 +19,7 @@ function spine(C,step=5){const P=[],n=C.length;for(let k=0;k<n-1;k++){const a=C[
 
 // A silk ribbon of paint: folds, stray threads and dry ends.
 // o.bands: colour names across the ribbon, or [[where, names], ...] to change along it.
-function ribbon(g,th,ctrl,o={}){const S=spine(ctrl),N=S.N,ph=o.ph??rnd()*20,folds=o.folds??1.5,K=(typeof o.bands=='string'?[[0,o.bands]]:o.bands).map(([t,b])=>[t,th.set(b)]),[f0,f1]=(o.fray||[40,60]).map(v=>v/S.step),edge=o.wave??.13,W=max(...S.w);
+function ribbon(g,th,ctrl,o={}){const S=spine(ctrl,o.step),N=S.N,ph=o.ph??rnd()*20,folds=o.folds??1.5,K=(typeof o.bands=='string'?[[0,o.bands]]:o.bands).map(([t,b])=>[t,th.set(b)]),[f0,f1]=(o.fray||[40,60]).map(v=>v/S.step),edge=o.wave??.13,W=max(...S.w);
  const col=(u,t)=>{const v=cl((u+1)/2+.10*sin(t*S.len/210+ph)+.05*sin(u*5+t*9)),q=t;let k=0;while(k<K.length-2&&q>K[k+1][0])k++;const a=ramp(K[k][1],v);return K[k+1]?mix(a,ramp(K[k+1][1],v),ss(K[k][0],K[k+1][0],q)):a};
  const shade=(i,u)=>{const s=i*S.step;return(sin(u*PI*folds+sin(s/150+ph)*1.3+ph)*.42+sin(u*PI*folds*2.6+s/95+ph*2)*.24-S.ny[i]*u*.34+.06)*(o.relief??1)};
  const at=(i,u)=>{i=cl(round(i),0,N);const s=i*S.step,q=(u+edge*sin(u*3.7+s/88+ph)+edge*.5*sin(u*8+s/41+ph*3))*S.w[i];return[S.x[i]+S.nx[i]*q,S.y[i]+S.ny[i]*q]};
@@ -27,8 +27,8 @@ function ribbon(g,th,ctrl,o={}){const S=spine(ctrl),N=S.N,ph=o.ph??rnd()*20,fold
  const M=max(5,round(W/1.7)),order=[...Array(M).keys()].map(k=>[rnd(),(k+.5)/M*2-1]).sort((a,b)=>a[0]-b[0]);
  for(const[,u]of order){const a=pow(rnd(),1.2)*f0,b=N-pow(rnd(),1.2)*f1,j=rr(-.09,.09);for(let i=a;i<b;i+=3){const c=round(i),v=th.tone(col(u,c/N),shade(min(N,c),u)+j);g.strokeStyle=rgb(v,o.alpha??1);g.lineWidth=max(.8,S.w[min(N,c)]*2/M*2.1);g.beginPath();g.moveTo(...at(i-1,u));g.lineTo(...at(i+1.5,u));g.lineTo(...at(min(b,i+4),u));g.stroke()}}
  let area=0;for(let i=0;i<=N;i++)area+=S.w[i]*2*S.step;const n=round(area/(o.fine??46));
- for(let k=0;k<n;k++){const u=rr(-1.02,1.02),L=rr(40,210)/S.step,i0=rr(-L*.3,N-L*.3),i1=min(N,i0+L);if(i0<f0&&rnd()>pow(cl(i0/f0),.7)+.05)continue;if(i1>N-f1&&rnd()>pow(cl((N-i1)/f1),.7)+.05)continue;const m=cl(round((i0+i1)/2),0,N),du=rr(-.07,.07);if(rnd()>S.w[m]/W+.25)continue;let s=shade(m,u)+rr(-.38,.38);let c=col(cl(u+rr(-.18,.18),-1,1),m/N);if(rnd()<.05)s=.95;g.strokeStyle=rgb(th.tone(c,s),rr(.45,.95));g.lineWidth=(.5+pow(rnd(),2)*1.9)*(o.thick??1);g.beginPath();for(let q=0;q<=8;q++){const t=q/8;g.lineTo(...at(max(0,lerp(i0,i1,t)),u+du*t))}g.stroke()}
- for(let k=0;k<(o.loose??14);k++){const sd=rnd()<.5?-1:1,L=rr(90,320)/S.step,i0=rr(0,N-L*.6),h=rr(.12,.55)*(o.stray??1);g.strokeStyle=rgb(th.tone(col(sd*rr(.3,1),cl(i0/N)),rr(-.1,.5)),rr(.55,.95));g.lineWidth=rr(.7,2.4);g.beginPath();for(let q=0;q<=22;q++){const t=q/22;if(i0+L*t>N)break;g.lineTo(...at(i0+L*t,sd*(.94+h*sin(PI*t))))}g.stroke()}
+ for(let k=0;k<n;k++){const u=rr(-1.02,1.02),L=rr(40,210)/S.step,i0=rr(-L*.3,N-L*.3),i1=min(N,i0+L);if(i0<f0&&rnd()>pow(cl(i0/f0),.7)+.05)continue;if(i1>N-f1&&rnd()>pow(cl((N-i1)/f1),.7)+.05)continue;const m=cl(round((i0+i1)/2),0,N),du=rr(-.07,.07);if(rnd()>S.w[m]/W+.25)continue;let s=shade(m,u)+rr(-.38,.38);let c=col(cl(u+rr(-.18,.18),-1,1),m/N);if(rnd()<.05)s=.95;g.strokeStyle=rgb(th.tone(c,s),rr(.45,.95));g.lineWidth=(.5+pow(rnd(),2)*1.9)*(o.thick??1);g.beginPath();for(let q=0,z=o.segs||8;q<=z;q++){const t=q/z;g.lineTo(...at(max(0,lerp(i0,i1,t)),u+du*t))}g.stroke()}
+ for(let k=0;k<(o.loose??14);k++){const sd=rnd()<.5?-1:1,L=rr(90,320)/S.step,i0=rr(0,N-L*.6),h=rr(.12,.55)*(o.stray??1);g.strokeStyle=rgb(th.tone(col(sd*rr(.3,1),cl(i0/N)),rr(-.1,.5)),rr(.55,.95));g.lineWidth=rr(.7,2.4);g.beginPath();for(let q=0,z=o.lsegs||22;q<=z;q++){const t=q/z;if(i0+L*t>N)break;g.lineTo(...at(i0+L*t,sd*(.94+h*sin(PI*t))))}g.stroke()}
  return{S,at,N}}
 
 // one loaded brush mark: many bristles, running dry at both ends. `to` turns it into a second colour.
