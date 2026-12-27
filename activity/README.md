@@ -7,8 +7,6 @@ A small Cloudflare Worker that draws two pictures for the [profile README](https
 | `/views.svg` | Profile views for each of the last 365 days | Counted by this Worker |
 | `/contributions.svg` | GitHub contributions for each of the last twelve calendar months | GitHub's GraphQL API |
 
-**Status:** the code is finished and passes its tests on a computer, but it is not published yet, so the profile does not show these pictures.
-
 Add `?theme=dark` or `?theme=light`. There are no packages to install: the code is plain JavaScript.
 
 ## What the view count means
@@ -31,6 +29,14 @@ One row per day: the date and a number. The Worker never reads or stores an addr
 - **Private contributions** are included only because the account chooses to show them. GitHub gives their number, not what they were, so they are never labelled as commits.
 - Profile views are never added to contributions.
 - GitHub is asked four times a day. If an answer is missing or incomplete, the last good one stays, with its date.
+
+To see how the last refresh went:
+
+```bash
+npx wrangler d1 execute profile-activity --remote --command "SELECT value FROM facts WHERE name='last_refresh'"
+```
+
+`GitHub answered 401` there means the token has expired. Make a new one and repeat step 4 below.
 
 ## Set it up
 

@@ -130,3 +130,7 @@ I’m looking for my **first full-time role** in development, QA or security, fr
 </p>
 
 <sub>Every picture here is drawn by code. <a href="./art">See how the Sun Eater is painted</a>.</sub>
+
+<p><a href="https://profile-activity.aditya1raj003.workers.dev/views.svg?theme=dark"><picture><source media="(prefers-color-scheme: dark)" srcset="https://profile-activity.aditya1raj003.workers.dev/views.svg?theme=dark"><img src="https://profile-activity.aditya1raj003.workers.dev/views.svg?theme=light" width="100%" height="292" alt="Heatmap of approximate profile views on each of the last 365 days, counted since 27 December 2026. It counts page loads, not people."></picture></a></p>
+
+<p><a href="https://profile-activity.aditya1raj003.workers.dev/contributions.svg?theme=dark"><picture><source media="(prefers-color-scheme: dark)" srcset="https://profile-activity.aditya1raj003.workers.dev/contributions.svg?theme=dark"><img src="https://profile-activity.aditya1raj003.workers.dev/contributions.svg?theme=light" width="100%" height="356" alt="Line chart of my GitHub contributions in each of the last twelve months, with the yearly total."></picture></a></p>

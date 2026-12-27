@@ -53,4 +53,6 @@ export default{
   return new Response('Not found',{status:404})},
  async scheduled(event,env){
   await env.DB.prepare('DELETE FROM pace WHERE minute<?1').bind(new Date(Date.now()-36e5).toISOString().slice(0,16)).run();
-  try{await refresh(env)}catch(e){console.error('GitHub refresh:',e.message)}}};
+  // leaves a note of how the last try went, for whoever looks after this: npx wrangler d1 execute … "SELECT * FROM facts"
+  let note='ok';try{await refresh(env)}catch(e){note=e.message.slice(0,200);console.error('GitHub refresh:',note)}
+  await env.DB.prepare("INSERT INTO facts VALUES ('last_refresh',?1) ON CONFLICT(name) DO UPDATE SET value=?1").bind(`${new Date().toISOString()} ${note}`).run()}};
