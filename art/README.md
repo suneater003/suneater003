@@ -58,4 +58,4 @@ The body is one brush, `ribbon()`, used everywhere: it is also the eyelids in Ar
 
 - [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](fonts/OFL.txt), for the torn letters of the name
 - [Caveat Brush](https://github.com/google/fonts/tree/main/ofl/caveatbrush), under the [SIL Open Font License](fonts/CaveatBrush-OFL.txt), for the brush lettering
-- The GitHub mark comes from [Simple Icons](https://simpleicons.org). The GitHub and LinkedIn marks belong to their owners and are used only to label links.
+- The LinkedIn and Instagram marks belong to their owners and are used only to label links.
